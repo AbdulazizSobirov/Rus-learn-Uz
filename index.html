@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>RusLearn UZ — Rus tilini o'rganing</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ══ RESET & ROOT ══════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f8fc;
+  --bg2:#eef0f7;
+  --white:#ffffff;
+  --surface:#ffffff;
+  --border:#e2e5f0;
+  --border2:#c8cde0;
+  --blue:#2563eb;
+  --blue-l:#eff4ff;
+  --blue-d:#1d4ed8;
+  --green:#16a34a;
+  --green-l:#f0fdf4;
+  --red:#dc2626;
+  --red-l:#fef2f2;
+  --amber:#d97706;
+  --amber-l:#fffbeb;
+  --purple:#7c3aed;
+  --purple-l:#f5f3ff;
+  --teal:#0891b2;
+  --teal-l:#ecfeff;
+  --t1:#111827;
+  --t2:#374151;
+  --t3:#6b7280;
+  --t4:#9ca3af;
+  --r:10px;
+  --r-lg:14px;
+  --r-xl:18px;
+  --shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.1);
+  --font:'Inter',system-ui,sans-serif;
+  --font-d:'Space Grotesk',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 30px #fff inset!important}
+
+/* ══ AUTH ══════════════════════════════════════════════════════════════════ */
+#authPage{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 40%,#0891b2 100%);
+  padding:20px;position:relative;overflow:hidden;
+}
+#authPage::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.auth-card{
+  background:#fff;border-radius:20px;padding:40px;
+  width:100%;max-width:420px;
+  box-shadow:0 24px 80px rgba(0,0,0,0.25);
+  position:relative;z-index:1;
+}
+.auth-brand{text-align:center;margin-bottom:28px}
+.auth-brand .logo{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-d);font-size:26px;font-weight:800;color:var(--blue);
+}
+.auth-brand .flag{font-size:32px}
+.auth-brand p{color:var(--t3);font-size:14px;margin-top:6px}
+.auth-tabs{display:flex;background:var(--bg);border-radius:var(--r);padding:3px;gap:3px;margin-bottom:24px}
+.auth-tab{flex:1;padding:9px;border:none;border-radius:8px;cursor:pointer;font:600 14px var(--font);color:var(--t3);background:none;transition:all .2s}
+.auth-tab.active{background:#fff;color:var(--blue);box-shadow:var(--shadow)}
+.fgroup{margin-bottom:14px}
+.flabel{display:block;font-size:12px;font-weight:600;color:var(--t3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+.finput{
+  width:100%;padding:11px 14px;background:var(--bg);border:1.5px solid var(--border);
+  border-radius:var(--r);color:var(--t1);font:15px var(--font);outline:none;transition:all .2s;
+}
+.finput:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.finput::placeholder{color:var(--t4)}
+.pass-wrap{position:relative}
+.pass-wrap .finput{padding-right:44px}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--t4);font-size:17px;line-height:1;padding:4px;transition:color .2s}
+.eye-btn:hover{color:var(--t2)}
+.err-box{background:var(--red-l);border:1px solid #fecaca;border-radius:var(--r);padding:10px 14px;color:var(--red);font-size:13px;font-weight:500;margin-bottom:14px;display:none}
+.err-box.show{display:block}
+.btn-auth{
+  width:100%;padding:13px;background:linear-gradient(135deg,var(--blue),var(--blue-d));
+  border:none;border-radius:var(--r);color:#fff;font:700 15px var(--font);cursor:pointer;
+  transition:all .2s;box-shadow:0 4px 14px rgba(37,99,235,.35);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-auth:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,99,235,.5)}
+.btn-demo{
+  width:100%;padding:11px;background:var(--bg);border:1.5px solid var(--border);
+  border-radius:var(--r);color:var(--t2);font:600 14px var(--font);cursor:pointer;
+  transition:all .2s;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-demo:hover{background:var(--bg2);border-color:var(--border2)}
+.auth-div{display:flex;align-items:center;gap:10px;color:var(--t4);font-size:13px;margin:14px 0}
+.auth-div::before,.auth-div::after{content:'';flex:1;height:1px;background:var(--border)}
+.auth-sw{text-align:center;margin-top:16px;font-size:13px;color:var(--t3)}
+.auth-sw a{color:var(--blue);font-weight:600;text-decoration:none}
+.auth-sw a:hover{text-decoration:underline}
+
+/* ══ MAIN APP ══════════════════════════════════════════════════════════════ */
+#appPage{display:none;min-height:100vh}
+
+/* TOP NAV */
+.topnav{
+  background:#fff;border-bottom:1px solid var(--border);
+  padding:0 24px;height:60px;
+  display:flex;align-items:center;gap:16px;
+  position:sticky;top:0;z-index:200;
+}
+.nav-logo{display:flex;align-items:center;gap:8px;font-family:var(--font-d);font-size:20px;font-weight:800;color:var(--blue);text-decoration:none;flex-shrink:0}
+.nav-logo .flag{font-size:22px}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-link{
+  display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:var(--r);
+  font-size:13.5px;font-weight:500;color:var(--t2);cursor:pointer;
+  border:none;background:none;white-space:nowrap;transition:all .18s;font-family:var(--font);
+}
+.nav-link:hover{background:var(--bg);color:var(--t1)}
+.nav-link.active{background:var(--blue-l);color:var(--blue);font-weight:600}
+.nav-link .ni{font-size:16px}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto}
+.nav-xp{
+  display:flex;align-items:center;gap:6px;padding:5px 12px;
+  background:var(--amber-l);border-radius:99px;font-size:13px;font-weight:700;color:var(--amber);
+  border:1px solid #fde68a;
+}
+.nav-avatar{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;color:#fff;cursor:pointer;flex-shrink:0;
+  position:relative;
+}
+.avatar-menu{
+  position:absolute;right:0;top:42px;background:#fff;border:1px solid var(--border);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-lg);min-width:160px;z-index:500;
+  display:none;overflow:hidden;
+}
+.avatar-menu.open{display:block}
+.am-item{
+  display:flex;align-items:center;gap:10px;padding:11px 16px;
+  font-size:14px;font-weight:500;color:var(--t2);cursor:pointer;transition:background .15s;
+  border:none;background:none;width:100%;font-family:var(--font);
+}
+.am-item:hover{background:var(--bg)}
+.am-item.danger{color:var(--red)}
+.am-divider{height:1px;background:var(--border)}
+.mob-menu-btn{display:none;background:none;border:none;cursor:pointer;color:var(--t2);padding:4px;align-items:center}
+.mob-menu-btn svg{width:22px;height:22px}
+
+/* MOBILE BOTTOM NAV */
+.mob-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid var(--border);z-index:200;
+  padding:8px 0 env(safe-area-inset-bottom,8px);
+}
+.mob-nav-inner{display:flex}
+.mob-nav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:none;border:none;cursor:pointer;color:var(--t3);
+  font:600 10px var(--font);padding:5px 0;transition:color .18s;letter-spacing:.3px;
+}
+.mob-nav-btn .mi{font-size:20px}
+.mob-nav-btn.active{color:var(--blue)}
+
+/* PAGE WRAPPER */
+.page-wrap{padding:28px 24px 80px;max-width:960px;margin:0 auto}
+.page-content{animation:fadeUp .3s ease}
+
+/* ══ HOME PAGE ══════════════════════════════════════════════════════════════ */
+.home-hero{
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue-d) 50%,var(--purple) 100%);
+  border-radius:var(--r-xl);padding:28px 32px;margin-bottom:24px;color:#fff;
+  position:relative;overflow:hidden;
+}
+.home-hero::after{
+  content:'🇷🇺';position:absolute;right:28px;top:50%;transform:translateY(-50%);
+  font-size:72px;opacity:.2;pointer-events:none;
+}
+.home-hero h1{font-family:var(--font-d);font-size:24px;font-weight:800;margin-bottom:8px}
+.home-hero p{font-size:14px;opacity:.85;line-height:1.6;max-width:450px}
+.hero-xp-bar{margin-top:18px;max-width:420px}
+.hero-xp-row{display:flex;justify-content:space-between;font-size:12px;opacity:.8;margin-bottom:5px;font-weight:600}
+.hero-bar-track{height:8px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.hero-bar-fill{height:100%;background:#fff;border-radius:99px;transition:width .8s cubic-bezier(.4,2,.6,1)}
+
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-bottom:28px}
+.stat-box{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;text-align:center;box-shadow:var(--shadow);transition:border-color .2s}
+.stat-box:hover{border-color:var(--border2)}
+.stat-icon{font-size:26px;margin-bottom:4px}
+.stat-val{font-family:var(--font-d);font-size:22px;font-weight:800;color:var(--t1)}
+.stat-lbl{font-size:11px;color:var(--t3);font-weight:600;margin-top:2px;text-transform:uppercase;letter-spacing:.4px}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-head h2{font-family:var(--font-d);font-size:17px;font-weight:700}
+.section-head .see-all{font-size:13px;color:var(--blue);cursor:pointer;font-weight:600;text-decoration:none}
+.section-head .see-all:hover{text-decoration:underline}
+
+.quick-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:28px}
+.qt-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:16px;cursor:pointer;transition:all .2s;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:12px;
+}
+.qt-card:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(37,99,235,.12);transform:translateY(-2px)}
+.qt-emoji{font-size:26px;flex-shrink:0}
+.qt-info .qt-title{font-weight:700;font-size:14px;margin-bottom:2px}
+.qt-info .qt-count{font-size:12px;color:var(--t3)}
+.qt-done{width:20px;height:20px;border-radius:50%;background:var(--green-l);border:1.5px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-left:auto}
+
+/* ══ TOPICS (vocabulary) PAGE ══════════════════════════════════════════════ */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.topic-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);
+  overflow:hidden;cursor:pointer;transition:all .22s;box-shadow:var(--shadow);
+}
+.topic-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--border2)}
+.topic-card-head{padding:18px 18px 14px;display:flex;align-items:center;gap:12px}
+.tc-emoji{font-size:32px;flex-shrink:0}
+.tc-info .tc-title{font-weight:700;font-size:15px;margin-bottom:3px}
+.tc-info .tc-count{font-size:12px;color:var(--t3)}
+.topic-card-foot{
+  padding:10px 18px 14px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.tc-prog-wrap{flex:1;margin-right:12px}
+.tc-prog-bar{height:5px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.tc-prog-fill{height:100%;border-radius:99px;transition:width .6s ease}
+.tc-prog-pct{font-size:11px;color:var(--t3);font-weight:600;margin-top:4px}
+.tc-start-btn{
+  padding:6px 14px;border-radius:var(--r);font:600 13px var(--font);cursor:pointer;
+  background:var(--blue);color:#fff;border:none;transition:all .18s;flex-shrink:0;
+}
+.tc-start-btn:hover{background:var(--blue-d)}
+
+/* ══ LESSON VIEW ══════════════════════════════════════════════════════════ */
+.lesson-wrap{max-width:700px}
+.lesson-top{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.lesson-emoji-big{font-size:40px;flex-shrink:0}
+.lesson-top-info h1{font-family:var(--font-d);font-size:20px;font-weight:800;margin-bottom:4px}
+.lesson-top-info p{font-size:14px;color:var(--t3)}
+.lesson-progress{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow)}
+.lp-bar{flex:1}
+.lp-bar-track{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.lp-bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:99px;transition:width .6s}
+.lp-text{font-size:13px;color:var(--t3);font-weight:600;flex-shrink:0}
+
+/* Word rows */
+.words-table{background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px}
+.wt-header{
+  display:grid;grid-template-columns:1fr 1fr 1.5fr;
+  padding:12px 20px;background:var(--bg);
+  border-bottom:1px solid var(--border);
+  font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;
+}
+.word-row{
+  display:grid;grid-template-columns:1fr 1fr 1.5fr;
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  align-items:center;transition:background .15s;
+}
+.word-row:last-child{border-bottom:none}
+.word-row:hover{background:var(--blue-l)}
+.wr-rus{
+  display:flex;align-items:center;gap:8px;
+}
+.rus-word{font-size:17px;font-weight:700;color:var(--t1)}
+.wr-tr{font-size:13px;color:var(--t3);font-style:italic}
+.wr-uz{font-size:14px;font-weight:600;color:var(--t2)}
+.speak-btn{
+  width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--blue-l);color:var(--blue);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;transition:all .18s;flex-shrink:0;
+}
+.speak-btn:hover{background:var(--blue);color:#fff;transform:scale(1.1)}
+.speak-btn.slow{background:var(--teal-l);color:var(--teal);font-size:12px;margin-left:2px}
+.speak-btn.slow:hover{background:var(--teal);color:#fff}
+
+.word-example{
+  margin-top:3px;font-size:12px;color:var(--t4);font-style:italic;
+  background:var(--bg);padding:4px 10px;border-radius:6px;border-left:2px solid var(--border2);
+  cursor:pointer;transition:all .18s;display:inline-block;
+}
+.word-example:hover{border-left-color:var(--blue);color:var(--t2)}
+
+.lesson-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 20px;border-radius:var(--r);font:600 14px var(--font);cursor:pointer;
+  transition:all .18s;border:none;white-space:nowrap;
+}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.3)}
+.btn-primary:hover{background:var(--blue-d);transform:translateY(-1px)}
+.btn-success{background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(22,163,74,.3)}
+.btn-success:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-outline{background:#fff;color:var(--t2);border:1.5px solid var(--border)}
+.btn-outline:hover{border-color:var(--border2);background:var(--bg)}
+.btn-sm{padding:7px 14px;font-size:13px}
+.btn-lg{padding:13px 28px;font-size:15px;border-radius:var(--r-lg)}
+
+/* ══ QUIZ ══════════════════════════════════════════════════════════════════ */
+#quizOverlay{
+  display:none;position:fixed;inset:0;background:var(--bg);z-index:500;
+  overflow-y:auto;
+}
+#quizOverlay.open{display:block}
+.quiz-inner{max-width:640px;margin:0 auto;padding:24px 20px 60px}
+.quiz-topbar{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.quiz-close{
+  background:none;border:1.5px solid var(--border);border-radius:var(--r);
+  padding:7px 14px;font:600 14px var(--font);cursor:pointer;color:var(--t2);
+  display:flex;align-items:center;gap:6px;transition:all .18s;
+}
+.quiz-close:hover{background:var(--bg2);border-color:var(--border2)}
+.quiz-prog-wrap{flex:1}
+.quiz-prog-track{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:99px;transition:width .4s}
+.quiz-num{font-size:13px;font-weight:700;color:var(--t3)}
+.quiz-meta{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.qm-pill{
+  padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;
+  background:#fff;border:1px solid var(--border);color:var(--t2);
+}
+.qm-pill.streak{color:#ea580c;border-color:#fed7aa;background:#fff7ed}
+.qm-pill.score{color:var(--purple);border-color:#ddd6fe;background:var(--purple-l)}
+
+/* Timer */
+.timer-row{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.timer-track{flex:1;height:5px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.timer-fill{height:100%;border-radius:99px;transition:width 1s linear,background .3s}
+.timer-num{font-size:15px;font-weight:800;min-width:26px;text-align:right;transition:color .3s}
+
+/* Question card */
+.q-card{
+  background:#fff;border:1.5px solid var(--border);border-radius:var(--r-xl);
+  padding:28px;text-align:center;margin-bottom:20px;box-shadow:var(--shadow);
+}
+.q-hint{font-size:11px;font-weight:700;color:var(--t4);letter-spacing:.8px;text-transform:uppercase;margin-bottom:12px}
+.q-word{font-family:var(--font-d);font-size:46px;font-weight:800;color:var(--t1);margin-bottom:8px;line-height:1.1}
+.q-tr{font-size:14px;color:var(--t4);font-style:italic;margin-bottom:14px}
+.q-listen{
+  padding:7px 18px;border-radius:var(--r);font:600 13px var(--font);cursor:pointer;
+  background:var(--blue-l);color:var(--blue);border:1px solid #bfdbfe;transition:all .18s;
+}
+.q-listen:hover{background:var(--blue);color:#fff}
+
+.opts-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.opt{
+  padding:14px 18px;border-radius:var(--r-lg);border:1.5px solid var(--border);
+  background:#fff;font:600 15px var(--font);color:var(--t1);cursor:pointer;
+  text-align:left;display:flex;align-items:center;justify-content:space-between;
+  transition:all .15s;box-shadow:var(--shadow);
+}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-l);color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.correct{background:var(--green-l)!important;border-color:var(--green)!important;color:var(--green)!important}
+.opt.wrong{background:var(--red-l)!important;border-color:var(--red)!important;color:var(--red)!important}
+.opt.reveal{background:var(--green-l)!important;border-color:#86efac!important;color:var(--green)!important}
+.btn-next-q{
+  width:100%;padding:13px;border-radius:var(--r-lg);font:700 15px var(--font);cursor:pointer;
+  background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border:none;
+  box-shadow:0 4px 14px rgba(37,99,235,.3);transition:all .2s;
+}
+.btn-next-q:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,99,235,.4)}
+
+/* Result */
+.result-screen{text-align:center;max-width:480px;margin:40px auto 0;padding:0 16px}
+.result-trophy{font-size:72px;display:block;margin-bottom:16px;animation:celebrate .7s cubic-bezier(.4,2,.6,1)}
+.result-grade{font-family:var(--font-d);font-size:28px;font-weight:800;margin-bottom:8px}
+.result-sub{color:var(--t3);font-size:15px;margin-bottom:28px}
+.result-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.rs-box{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow)}
+.rs-icon{font-size:22px;margin-bottom:4px}
+.rs-val{font-family:var(--font-d);font-size:20px;font-weight:800;color:var(--t1)}
+.rs-lbl{font-size:11px;color:var(--t3);font-weight:600}
+.result-btns{display:flex;gap:10px;justify-content:center}
+
+/* ══ DICTIONARY ══════════════════════════════════════════════════════════ */
+.dict-search-box{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);
+  padding:16px 20px;margin-bottom:20px;box-shadow:var(--shadow);
+}
+.dict-search-row{position:relative;margin-bottom:14px}
+.dict-search-row svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--t4);width:18px;height:18px}
+.dict-input{
+  width:100%;padding:11px 14px 11px 44px;background:var(--bg);border:1.5px solid var(--border);
+  border-radius:var(--r-lg);font:16px var(--font);color:var(--t1);outline:none;transition:all .2s;
+}
+.dict-input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.dict-input::placeholder{color:var(--t4)}
+.dict-filters{display:flex;gap:8px;flex-wrap:wrap}
+.df{
+  padding:5px 14px;border-radius:99px;font:600 13px var(--font);cursor:pointer;
+  background:var(--bg);border:1.5px solid var(--border);color:var(--t3);transition:all .18s;
+}
+.df.active{background:var(--blue-l);color:var(--blue);border-color:#bfdbfe}
+.df:hover{border-color:var(--border2);color:var(--t1)}
+
+.dict-results{display:flex;flex-direction:column;gap:10px}
+.dict-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);
+  padding:16px 20px;box-shadow:var(--shadow);transition:border-color .2s;
+}
+.dict-card:hover{border-color:var(--border2)}
+.dc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;gap:12px}
+.dc-left{}
+.dc-word{font-size:21px;font-weight:800;color:var(--t1);display:flex;align-items:center;gap:6px}
+.dc-tr{font-size:13px;color:var(--t4);font-style:italic;margin-top:2px}
+.dc-right{text-align:right;flex-shrink:0}
+.dc-uz{font-size:16px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.dc-pos{
+  display:inline-block;padding:2px 9px;border-radius:6px;
+  font-size:11px;font-weight:600;background:var(--bg);color:var(--t3);border:1px solid var(--border);
+}
+.dc-ex{
+  font-size:13px;color:var(--t3);font-style:italic;
+  background:var(--bg);padding:8px 12px;border-radius:var(--r);
+  border-left:3px solid var(--border2);margin-top:8px;line-height:1.6;
+  cursor:pointer;transition:border-color .18s;
+}
+.dc-ex:hover{border-left-color:var(--blue);color:var(--t2)}
+.dc-syns{margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dc-syn-lbl{font-size:12px;color:var(--t3);font-weight:600;flex-shrink:0}
+.syn-tag{
+  padding:3px 10px;background:var(--bg);border:1px solid var(--border);border-radius:99px;
+  font-size:12px;color:var(--t2);cursor:pointer;transition:all .18s;
+}
+.syn-tag:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-l)}
+
+/* ══ TRANSLATOR ══════════════════════════════════════════════════════════ */
+.tr-wrap{max-width:780px}
+.tr-panels{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start;margin-bottom:20px}
+@media(max-width:620px){.tr-panels{grid-template-columns:1fr;gap:8px}.tr-swap{width:44px;height:44px}}
+.tr-panel{background:#fff;border:1.5px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow)}
+.tr-head{
+  padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.tr-lang-label{font-size:13px;font-weight:700;color:var(--t2);display:flex;align-items:center;gap:6px}
+.tr-panel-btn{background:none;border:none;cursor:pointer;color:var(--t4);padding:4px;border-radius:6px;transition:all .18s;line-height:1;font-size:16px}
+.tr-panel-btn:hover{background:var(--bg2);color:var(--t2)}
+.tr-textarea{
+  width:100%;padding:14px 16px;background:transparent;border:none;
+  font:16px var(--font);color:var(--t1);resize:none;min-height:130px;
+  outline:none;line-height:1.6;
+}
+.tr-textarea::placeholder{color:var(--t4)}
+.tr-result-area{padding:14px 16px;min-height:60px}
+.tr-res-word{font-size:22px;font-weight:800;color:var(--t1);margin-bottom:4px}
+.tr-res-tr{font-size:13px;color:var(--t4);font-style:italic;margin-bottom:10px}
+.tr-res-syns{display:flex;gap:6px;flex-wrap:wrap}
+.tr-swap{
+  width:40px;height:40px;border-radius:50%;
+  background:#fff;border:1.5px solid var(--border);cursor:pointer;
+  color:var(--t3);display:flex;align-items:center;justify-content:center;
+  transition:all .22s;margin-top:24px;flex-shrink:0;box-shadow:var(--shadow);
+  align-self:flex-start;
+}
+.tr-swap:hover{background:var(--blue-l);color:var(--blue);border-color:#bfdbfe;transform:rotate(180deg)}
+.tr-examples-card{background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);padding:20px;box-shadow:var(--shadow)}
+.tr-ex-title{font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px}
+.tr-ex-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);align-items:start}
+.tr-ex-row:last-child{border-bottom:none}
+.tr-ex-ru{font-weight:600;font-size:14px;color:var(--t1)}
+.tr-ex-uz{font-size:14px;color:var(--t3);font-style:italic}
+
+/* ══ PROGRESS PAGE ══════════════════════════════════════════════════════ */
+.progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.progress-grid{grid-template-columns:1fr}}
+.prog-card{background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);padding:22px;box-shadow:var(--shadow)}
+.prog-card h3{font-size:15px;font-weight:700;color:var(--t2);margin-bottom:18px}
+.prog-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog-row-label{font-size:13px;color:var(--t2);font-weight:500;min-width:130px}
+.prog-bar-wrap{flex:1}
+.prog-bar-track{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.prog-bar-fill{height:100%;border-radius:99px;transition:width .8s}
+.prog-pct{font-size:12px;font-weight:700;color:var(--t3);min-width:32px;text-align:right}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:4px}
+.ach-item{
+  display:flex;align-items:center;gap:10px;padding:12px;
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);
+  opacity:.5;transition:all .2s;
+}
+.ach-item.earned{background:#fff;border-color:var(--border2);opacity:1;box-shadow:var(--shadow)}
+.ach-i-icon{font-size:28px;flex-shrink:0}
+.ach-i-name{font-size:13px;font-weight:700;margin-bottom:2px}
+.ach-i-desc{font-size:11px;color:var(--t3)}
+
+/* ══ FLASH CARDS ══════════════════════════════════════════════════════════ */
+#flashOverlay{display:none;position:fixed;inset:0;background:var(--bg);z-index:500;overflow-y:auto}
+#flashOverlay.open{display:block}
+.flash-inner{max-width:560px;margin:0 auto;padding:24px 20px 60px}
+.flash-topbar{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.flip-card{perspective:1200px;cursor:pointer;user-select:none;margin-bottom:20px}
+.flip-inner{position:relative;height:260px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,2,.6,1)}
+.flip-inner.flipped{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:var(--r-xl);padding:28px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:#fff;border:1.5px solid var(--border);box-shadow:var(--shadow-md);
+}
+.flip-back{transform:rotateY(180deg);background:var(--green-l);border-color:#86efac}
+.flip-tag{font-size:11px;font-weight:700;color:var(--t4);letter-spacing:.8px;text-transform:uppercase}
+.flip-word{font-family:var(--font-d);font-size:44px;font-weight:800;color:var(--t1)}
+.flip-tr{font-size:14px;color:var(--t4);font-style:italic}
+.flip-hint{font-size:12px;color:var(--t4);background:var(--bg);padding:5px 14px;border-radius:99px}
+.flip-uz{font-family:var(--font-d);font-size:36px;font-weight:800;color:var(--green)}
+.flip-ex{font-size:13px;color:var(--t3);font-style:italic;text-align:center;background:#fff;padding:8px 14px;border-radius:var(--r);max-width:380px;border:1px solid #86efac}
+.flash-nav{display:flex;gap:10px}
+.flash-prev{flex:1;padding:12px;border-radius:var(--r-lg);font:700 14px var(--font);cursor:pointer;background:#fff;border:1.5px solid var(--border);color:var(--t2);transition:all .18s}
+.flash-prev:disabled{opacity:.3;cursor:default}
+.flash-next{flex:2;padding:12px;border-radius:var(--r-lg);font:700 14px var(--font);cursor:pointer;background:var(--blue);color:#fff;border:none;transition:all .18s}
+.flash-next:hover{background:var(--blue-d)}
+.flash-finish{flex:2;padding:12px;border-radius:var(--r-lg);font:700 14px var(--font);cursor:pointer;background:var(--green);color:#fff;border:none;transition:all .18s}
+
+/* ══ TOAST ══════════════════════════════════════════════════════════════ */
+#toast{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  background:var(--t1);color:#fff;padding:10px 22px;border-radius:99px;
+  font:600 14px var(--font);z-index:9999;box-shadow:var(--shadow-lg);
+  animation:toastIn .3s ease;display:none;white-space:nowrap;
+}
+
+/* ══ ANIMATIONS ══════════════════════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes celebrate{0%{transform:scale(.5) rotate(-10deg);opacity:0}70%{transform:scale(1.1) rotate(3deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(-10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes correctPop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ══ RESPONSIVE ══════════════════════════════════════════════════════════ */
+@media(max-width:768px){
+  .topnav .nav-links{display:none}
+  .mob-menu-btn{display:flex}
+  .mob-nav{display:block}
+  .page-wrap{padding:18px 14px 100px}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .result-stats{grid-template-columns:repeat(2,1fr)}
+  .wt-header,.word-row{grid-template-columns:1fr 1fr}
+  .wt-header .wh-ex,.word-row .wr-ex{display:none}
+  .home-hero{padding:20px}
+  .home-hero::after{display:none}
+  .nav-right .nav-xp{display:none}
+  .progress-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .topic-grid,.quick-topics{grid-template-columns:1fr 1fr}
+  .auth-card{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     AUTH PAGE
+═══════════════════════════════════════════════════════ -->
+<div id="authPage">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="logo">
+        <span class="flag"></span>
+        RusLearn UZ
+      </div>
+      <p>O'zbeklar uchun rus tili platformasi</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabL" onclick="authSwitch('login')">Kirish</button>
+      <button class="auth-tab" id="tabR" onclick="authSwitch('reg')">Ro'yxatdan o'tish</button>
+    </div>
+
+    <div id="fName" class="fgroup" style="display:none">
+      <label class="flabel">To'liq ism</label>
+      <input class="finput" id="iName" type="text" placeholder="Masalan: Aziz Karimov"/>
+    </div>
+    <div class="fgroup">
+      <label class="flabel">Login</label>
+      <input class="finput" id="iUser" type="text" placeholder="foydalanuvchi_nomi" autocomplete="username"/>
+    </div>
+    <div class="fgroup">
+      <label class="flabel">Parol</label>
+      <div class="pass-wrap">
+        <input class="finput" id="iPass" type="password" placeholder="••••••••"/>
+        <button class="eye-btn" onclick="toggleEye('iPass','e1')" id="e1">👁</button>
+      </div>
+    </div>
+    <div id="fPass2" class="fgroup" style="display:none">
+      <label class="flabel">Parolni tasdiqlang</label>
+      <div class="pass-wrap">
+        <input class="finput" id="iPass2" type="password" placeholder="••••••••"/>
+      </div>
+    </div>
+
+    <div class="err-box" id="errBox"></div>
+    <button class="btn-auth" id="authBtn" onclick="doAuth()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+      <span id="authBtnTxt">Kirish</span>
+    </button>
+    <div class="auth-div">yoki</div>
+    <button class="btn-demo" onclick="doDemo()">👀 Demo sifatida kirish</button>
+    <p class="auth-sw" id="authSw">
+      Akkountingiz yo'qmi? <a href="#" onclick="authSwitch('reg');return false">Ro'yxatdan o'ting</a>
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN APP
+═══════════════════════════════════════════════════════ -->
+<div id="appPage">
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <a class="nav-logo" href="#" onclick="nav('home');return false">
+      <span class="flag"></span> RusLearn UZ
+    </a>
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link active" data-p="home"    onclick="nav('home')">🏠 Bosh sahifa</button>
+      <button class="nav-link" data-p="topics"   onclick="nav('topics')">📚 Mavzular</button>
+      <button class="nav-link" data-p="dict"     onclick="nav('dict')">📖 Lug'at</button>
+      <button class="nav-link" data-p="trans"    onclick="nav('trans')">🔄 Tarjimon</button>
+      <button class="nav-link" data-p="progress" onclick="nav('progress')">📈 Progress</button>
+    </div>
+    <div class="nav-right">
+      <div class="nav-xp" id="navXP">⚡ 0 XP</div>
+      <div class="nav-avatar" id="navAvatar" onclick="toggleAvatarMenu()">A
+        <div class="avatar-menu" id="avatarMenu">
+          <div class="am-item" id="amName">Mehmon</div>
+          <div class="am-divider"></div>
+          <button class="am-item" onclick="nav('progress');toggleAvatarMenu()">📈 Progress</button>
+          <button class="am-item danger" onclick="doLogout()">🚪 Chiqish</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="page-wrap">
+    <div class="page-content" id="pageContent"></div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <div class="mob-nav">
+    <div class="mob-nav-inner">
+      <button class="mob-nav-btn active" data-p="home"    onclick="nav('home')">   <span class="mi">🏠</span>Bosh</button>
+      <button class="mob-nav-btn" data-p="topics"   onclick="nav('topics')"> <span class="mi">📚</span>Mavzu</button>
+      <button class="mob-nav-btn" data-p="dict"     onclick="nav('dict')">   <span class="mi">📖</span>Lug'at</button>
+      <button class="mob-nav-btn" data-p="trans"    onclick="nav('trans')">  <span class="mi">🔄</span>Tarjima</button>
+      <button class="mob-nav-btn" data-p="progress" onclick="nav('progress')"><span class="mi">📈</span>Progress</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- QUIZ OVERLAY -->
+<div id="quizOverlay">
+  <div class="quiz-inner" id="quizInner"></div>
+</div>
+
+<!-- FLASH OVERLAY -->
+<div id="flashOverlay">
+  <div class="flash-inner" id="flashInner"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     DATA
+═══════════════════════════════════════════════════════ -->
+<script>
+// ── MAVZULAR ──────────────────────────────────────────────────────────────────
+const TOPICS = [
+  {
+    id:'asosiy', title:'Asosiy iboralar', emoji:'💬', color:'#2563eb',
+    words:[
+      {r:'Здравствуйте',t:'zdrastvuyte',u:'Assalomu alaykum (rasmiy)',s:['Добрый день','Привет'],e:[{ru:'Здравствуйте, как дела?',uz:'Assalomu alaykum, qanday ahvol?'}]},
+      {r:'Привет',t:'privet',u:'Salom (norasmiy)',s:['Здравствуй','Хай'],e:[{ru:'Привет, друг!',uz:'Salom, do\'st!'}]},
+      {r:'До свидания',t:'da svidaniya',u:'Xayr (rasmiy)',s:['Пока','До встречи'],e:[{ru:'До свидания, до завтра!',uz:'Xayr, ertaga ko\'rishamiz!'}]},
+      {r:'Пока',t:'paka',u:'Xayr (norasmiy)',s:['Пока-пока','Чао'],e:[{ru:'Пока! Удачи!',uz:'Xayr! Omad!'}]},
+      {r:'Спасибо',t:'spasibo',u:'Rahmat',s:['Благодарю','Большое спасибо'],e:[{ru:'Большое спасибо за помощь!',uz:'Yordam uchun katta rahmat!'}]},
+      {r:'Пожалуйста',t:'pozhaluysta',u:'Marhamat / Iltimos',s:['Не за что','Прошу'],e:[{ru:'Пожалуйста, помогите мне.',uz:'Iltimos, menga yordam bering.'}]},
+      {r:'Извините',t:'izvinite',u:'Kechirasiz',s:['Простите','Прости'],e:[{ru:'Извините, я опоздал.',uz:'Kechirasiz, kechikib qoldim.'}]},
+      {r:'Да',t:'da',u:'Ha',s:['Ага','Конечно'],e:[{ru:'Да, я понимаю.',uz:'Ha, tushunaman.'}]},
+      {r:'Нет',t:'net',u:"Yo'q",s:['Нет, спасибо','Нет, нет'],e:[{ru:'Нет, не хочу.',uz:"Yo'q, xohlamayman."}]},
+      {r:'Я не понимаю',t:'ya ne ponimayu',u:'Tushunmadim',s:['Не понял','Что?'],e:[{ru:'Я не понимаю, повторите пожалуйста.',uz:'Tushunmadim, iltimos takrorlang.'}]},
+      {r:'Как дела?',t:'kak dela?',u:'Qanday ahvol?',s:['Как ты?','Как жизнь?'],e:[{ru:'Привет! Как дела?',uz:'Salom! Qanday ahvol?'}]},
+      {r:'Хорошо',t:'khorosho',u:"Yaxshi / Zo'r",s:['Отлично','Замечательно'],e:[{ru:'У меня всё хорошо.',uz:'Men yaxshiman.'}]},
+    ]
+  },
+  {
+    id:'raqamlar', title:'Raqamlar', emoji:'🔢', color:'#0891b2',
+    words:[
+      {r:'Ноль',t:'nol',u:'Nol',s:['Нуль'],e:[{ru:'Ноль градусов.',uz:'Nol daraja.'}]},
+      {r:'Один',t:'adin',u:'Bir',s:['Раз'],e:[{ru:'Один человек.',uz:'Bir kishi.'}]},
+      {r:'Два',t:'dva',u:'Ikki',s:['Пара'],e:[{ru:'Два брата.',uz:'Ikki aka.'}]},
+      {r:'Три',t:'tri',u:'Uch',s:['Тройка'],e:[{ru:'Три дня.',uz:'Uch kun.'}]},
+      {r:'Четыре',t:'chetyre',u:"To'rt",s:['Четвёрка'],e:[{ru:'Четыре часа.',uz:"To'rt soat."}]},
+      {r:'Пять',t:'pyat',u:'Besh',s:['Пятёрка'],e:[{ru:'Пять минут.',uz:'Besh daqiqa.'}]},
+      {r:'Шесть',t:'shest',u:'Olti',s:['Шестёрка'],e:[{ru:'Шесть месяцев.',uz:'Olti oy.'}]},
+      {r:'Семь',t:'sem',u:'Yetti',s:['Семёрка'],e:[{ru:'Семь дней.',uz:'Yetti kun.'}]},
+      {r:'Восемь',t:'vosem',u:'Sakkiz',s:['Восьмёрка'],e:[{ru:'Восемь лет.',uz:'Sakkiz yil.'}]},
+      {r:'Девять',t:'devyat',u:"To'qqiz",s:['Девятка'],e:[{ru:'Девять часов.',uz:"To'qqiz soat."}]},
+      {r:'Десять',t:'desyat',u:"O'n",s:['Десятка'],e:[{ru:'Десять рублей.',uz:"O'n rubl."}]},
+      {r:'Двадцать',t:'dvadtsat',u:"Yigirma",s:['Двадцатка'],e:[{ru:'Двадцать лет.',uz:'Yigirma yil.'}]},
+      {r:'Тридцать',t:'tridtsat',u:"O'ttiz",s:[],e:[{ru:'Тридцать минут.',uz:"O'ttiz daqiqa."}]},
+      {r:'Сто',t:'sto',u:'Yuz',s:['Сотня'],e:[{ru:'Сто рублей.',uz:'Yuz rubl.'}]},
+      {r:'Тысяча',t:'tysyacha',u:'Ming',s:['Тыща'],e:[{ru:'Тысяча человек.',uz:'Ming kishi.'}]},
+    ]
+  },
+  {
+    id:'ranglar', title:'Ranglar', emoji:'🎨', color:'#7c3aed',
+    words:[
+      {r:'Красный',t:'krasnyy',u:'Qizil',s:['Алый','Багровый'],e:[{ru:'Красная роза.',uz:'Qizil atirgul.'}]},
+      {r:'Синий',t:'siniy',u:"Ko'k (to'q)",s:['Голубой'],e:[{ru:'Синее небо.',uz:"Ko'k osmon."}]},
+      {r:'Голубой',t:'goluboy',u:"Ko'k (och)",s:['Небесный'],e:[{ru:'Голубое платье.',uz:"Och ko'k ko'ylak."}]},
+      {r:'Зелёный',t:'zelyonyy',u:'Yashil',s:['Изумрудный'],e:[{ru:'Зелёная трава.',uz:"Yashil o't."}]},
+      {r:'Жёлтый',t:'zholtyy',u:'Sariq',s:['Золотистый'],e:[{ru:'Жёлтое солнце.',uz:'Sariq quyosh.'}]},
+      {r:'Белый',t:'belyy',u:'Oq',s:['Снежный'],e:[{ru:'Белый снег.',uz:'Oq qor.'}]},
+      {r:'Чёрный',t:'chornyy',u:'Qora',s:['Тёмный'],e:[{ru:'Чёрная кошка.',uz:'Qora mushuk.'}]},
+      {r:'Оранжевый',t:'oranzhevyy',u:"To'q sariq",s:['Апельсиновый'],e:[{ru:'Оранжевый закат.',uz:"To'q sariq shafaq."}]},
+      {r:'Розовый',t:'rozovyy',u:'Pushti',s:['Розоватый'],e:[{ru:'Розовый цветок.',uz:'Pushti gul.'}]},
+      {r:'Серый',t:'seryy',u:'Kulrang',s:['Пепельный'],e:[{ru:'Серый волк.',uz:'Kulrang bo\'ri.'}]},
+      {r:'Коричневый',t:'korichnevyy',u:'Jigarrang',s:['Бурый','Каштановый'],e:[{ru:'Коричневый хлеб.',uz:'Jigarrang non.'}]},
+      {r:'Фиолетовый',t:'fioletovyy',u:'Binafsha',s:['Сиреневый'],e:[{ru:'Фиолетовый цвет.',uz:'Binafsha rang.'}]},
+    ]
+  },
+  {
+    id:'sana_vaqt', title:'Sana va Vaqt', emoji:'📅', color:'#d97706',
+    words:[
+      {r:'Понедельник',t:'ponedelnik',u:'Dushanba',s:[],e:[{ru:'В понедельник я работаю.',uz:'Dushanbada ishlayman.'}]},
+      {r:'Вторник',t:'vtornik',u:'Seshanba',s:[],e:[{ru:'Вторник — второй день.',uz:'Seshanba ikkinchi kun.'}]},
+      {r:'Среда',t:'sreda',u:'Chorshanba',s:[],e:[{ru:'В среду у нас встреча.',uz:'Chorshanbada uchrashuv bor.'}]},
+      {r:'Четверг',t:'chetvreg',u:"Payshanba",s:[],e:[{ru:'Четверг — почти пятница!',uz:"Payshanba — deyarli juma!"}]},
+      {r:'Пятница',t:'pyatnitsa',u:'Juma',s:[],e:[{ru:'Пятница — конец недели.',uz:'Juma haftaning oxiri.'}]},
+      {r:'Суббота',t:'subbota',u:'Shanba',s:[],e:[{ru:'В субботу я отдыхаю.',uz:'Shanbada dam olaman.'}]},
+      {r:'Воскресенье',t:'voskresenye',u:'Yakshanba',s:[],e:[{ru:'Воскресенье — выходной.',uz:'Yakshanba dam olish kuni.'}]},
+      {r:'Сегодня',t:'segodnya',u:'Bugun',s:['Сейчас'],e:[{ru:'Сегодня хорошая погода.',uz:'Bugun havo yaxshi.'}]},
+      {r:'Вчера',t:'vchera',u:'Kecha',s:[],e:[{ru:'Вчера я устал.',uz:'Kecha charchagan edim.'}]},
+      {r:'Завтра',t:'zavtra',u:'Ertaga',s:[],e:[{ru:'Завтра встреча.',uz:'Ertaga uchrashuv.'}]},
+      {r:'Утро',t:'utro',u:'Ertalab',s:['Рассвет'],e:[{ru:'Доброе утро!',uz:'Xayrli ertalab!'}]},
+      {r:'День',t:'den',u:'Kunduz',s:[],e:[{ru:'Добрый день!',uz:'Xayrli kun!'}]},
+      {r:'Вечер',t:'vecher',u:'Kechqurun',s:[],e:[{ru:'Добрый вечер!',uz:'Xayrli kechqurun!'}]},
+      {r:'Ночь',t:'noch',u:'Tun',s:[],e:[{ru:'Спокойной ночи!',uz:'Yaxshi tun!'}]},
+      {r:'Час',t:'chas',u:'Soat',s:['Время'],e:[{ru:'Один час.',uz:'Bir soat.'}]},
+      {r:'Минута',t:'minuta',u:'Daqiqa',s:[],e:[{ru:'Пять минут.',uz:'Besh daqiqa.'}]},
+    ]
+  },
+  {
+    id:'oila', title:'Oila', emoji:'👨‍👩‍👧‍👦', color:'#16a34a',
+    words:[
+      {r:'Семья',t:'semya',u:'Oila',s:['Родня'],e:[{ru:'Моя семья большая.',uz:'Mening oilam katta.'}]},
+      {r:'Мама',t:'mama',u:'Ona',s:['Мать','Матушка'],e:[{ru:'Мама готовит плов.',uz:'Ona osh tayyorlamoqda.'}]},
+      {r:'Папа',t:'papa',u:'Ota',s:['Отец','Батя'],e:[{ru:'Папа работает.',uz:'Ota ishlaydi.'}]},
+      {r:'Брат',t:'brat',u:'Aka / Uka',s:['Братец'],e:[{ru:'Мой брат умный.',uz:'Mening akam aqlli.'}]},
+      {r:'Сестра',t:'sestra',u:'Opa / Singil',s:['Сестрёнка'],e:[{ru:'Сестра красивая.',uz:'Opam chiroyli.'}]},
+      {r:'Бабушка',t:'babushka',u:'Buvi',s:['Бабуля'],e:[{ru:'Бабушка готовит.',uz:'Buvi ovqat pishirmoqda.'}]},
+      {r:'Дедушка',t:'dedushka',u:'Bobo',s:['Дедуля'],e:[{ru:'Дедушка читает.',uz:"Bobo o'qimoqda."}]},
+      {r:'Сын',t:'syn',u:"O'g'il",s:['Сынок'],e:[{ru:'Мой сын учится.',uz:"O'g'lim o'qiydi."}]},
+      {r:'Дочь',t:'doch',u:'Qiz (farzand)',s:['Дочка'],e:[{ru:'Дочь поёт.',uz:'Qizim qo\'shiq aytmoqda.'}]},
+      {r:'Муж',t:'muzh',u:'Er',s:['Супруг'],e:[{ru:'Мой муж добрый.',uz:'Erim yaxshi.'}]},
+      {r:'Жена',t:'zhena',u:'Xotin / Rafiqа',s:['Супруга'],e:[{ru:'Моя жена врач.',uz:'Rafiqam shifokor.'}]},
+      {r:'Друг',t:'drug',u:"Do'st (erkak)",s:['Приятель','Товарищ'],e:[{ru:'Это мой лучший друг.',uz:"Bu mening eng yaxshi do'stim."}]},
+      {r:'Подруга',t:'podruga',u:"Do'st (ayol)",s:['Приятельница'],e:[{ru:'Моя подруга красивая.',uz:"Do'stim chiroyli."}]},
+    ]
+  },
+  {
+    id:'ovqat', title:'Ovqat va Ichimlik', emoji:'🍽️', color:'#dc2626',
+    words:[
+      {r:'Хлеб',t:'khleb',u:'Non',s:['Батон'],e:[{ru:'Свежий хлеб вкусный.',uz:'Yangi non mazali.'}]},
+      {r:'Вода',t:'voda',u:'Suv',s:['Водичка'],e:[{ru:'Дайте воды, пожалуйста.',uz:'Suv bering iltimos.'}]},
+      {r:'Чай',t:'chay',u:'Choy',s:[],e:[{ru:'Крепкий чай.',uz:'Quyuq choy.'}]},
+      {r:'Кофе',t:'kofe',u:'Qahva',s:[],e:[{ru:'Чёрный кофе.',uz:'Qora qahva.'}]},
+      {r:'Молоко',t:'moloko',u:'Sut',s:[],e:[{ru:'Холодное молоко.',uz:'Sovuq sut.'}]},
+      {r:'Мясо',t:'myaso',u:"Go'sht",s:['Говядина','Баранина'],e:[{ru:'Жареное мясо.',uz:"Qovurilgan go'sht."}]},
+      {r:'Рис',t:'ris',u:'Guruch / Sholi',s:[],e:[{ru:'Рис с мясом — плов.',uz:"Guruch va go'sht — osh."}]},
+      {r:'Суп',t:'sup',u:"Sho'rva",s:['Бульон'],e:[{ru:'Горячий суп.',uz:"Issiq sho'rva."}]},
+      {r:'Яблоко',t:'yabloko',u:'Olma',s:[],e:[{ru:'Красное яблоко.',uz:'Qizil olma.'}]},
+      {r:'Хочу есть',t:'khochu yest',u:'Ochman',s:['Я голоден'],e:[{ru:'Я очень хочу есть.',uz:'Men juda ochman.'}]},
+      {r:'Вкусно',t:'vkusno',u:'Mazali',s:['Аппетитно'],e:[{ru:'Очень вкусно!',uz:'Juda mazali!'}]},
+      {r:'Ресторан',t:'restoran',u:'Restoran',s:['Кафе'],e:[{ru:'Пойдём в ресторан.',uz:'Restoraiga boraylik.'}]},
+    ]
+  },
+  {
+    id:'transport', title:'Transport', emoji:'🚌', color:'#0891b2',
+    words:[
+      {r:'Самолёт',t:'samolyot',u:'Samolyot',s:['Борт'],e:[{ru:'Я лечу на самолёте.',uz:'Men samolyotda uchaman.'}]},
+      {r:'Поезд',t:'poyezd',u:"Poyezd / Vagon",s:['Электричка'],e:[{ru:'Поезд идёт быстро.',uz:'Poyezd tez ketmoqda.'}]},
+      {r:'Автобус',t:'avtobus',u:'Avtobus',s:['Маршрутка'],e:[{ru:'Автобус номер пять.',uz:'Besh raqamli avtobus.'}]},
+      {r:'Такси',t:'taksi',u:'Taksi',s:['Кэб'],e:[{ru:'Вызвать такси.',uz:'Taksi chaqirish.'}]},
+      {r:'Машина',t:'mashina',u:'Mashina',s:['Автомобиль','Авто'],e:[{ru:'Моя машина красная.',uz:'Mashinam qizil.'}]},
+      {r:'Вокзал',t:'vokzal',u:'Vokzal',s:['Станция'],e:[{ru:'Где вокзал?',uz:'Vokzal qayerda?'}]},
+      {r:'Аэропорт',t:'aeroport',u:'Aeroport',s:[],e:[{ru:'В аэропорту много людей.',uz:'Aeroportda ko\'p odam bor.'}]},
+      {r:'Направо',t:'naprava',u:"O'ngga",s:['Вправо'],e:[{ru:'Поверните направо.',uz:"O'ngga buriling."}]},
+      {r:'Налево',t:'naleva',u:"Chapga",s:['Влево'],e:[{ru:'Поверните налево.',uz:'Chapga buriling.'}]},
+      {r:'Прямо',t:'pryamo',u:'To\'g\'ri',s:['Вперёд'],e:[{ru:'Идите прямо.',uz:"To'g'ri yuring."}]},
+    ]
+  },
+  {
+    id:'maktab', title:'Maktab va O\'qish', emoji:'🎓', color:'#7c3aed',
+    words:[
+      {r:'Школа',t:'shkola',u:'Maktab',s:['Гимназия','Лицей'],e:[{ru:'Я учусь в школе.',uz:'Men maktabda o\'qiyman.'}]},
+      {r:'Университет',t:'universitet',u:'Universitet',s:['ВУЗ'],e:[{ru:'Я студент университета.',uz:'Men universitet talabasi.'}]},
+      {r:'Учитель',t:'uchitel',u:"O'qituvchi",s:['Педагог','Преподаватель'],e:[{ru:'Учитель объясняет.',uz:"O'qituvchi tushuntiryapti."}]},
+      {r:'Студент',t:'student',u:'Talaba',s:['Учащийся'],e:[{ru:'Я — студент.',uz:'Men talabaman.'}]},
+      {r:'Книга',t:'kniga',u:'Kitob',s:['Учебник','Пособие'],e:[{ru:'Эта книга интересная.',uz:'Bu kitob qiziqarli.'}]},
+      {r:'Тетрадь',t:'tetrad',u:'Daftar',s:['Блокнот'],e:[{ru:'Запиши в тетрадь.',uz:'Daftarga yoz.'}]},
+      {r:'Урок',t:'urok',u:'Dars',s:['Занятие'],e:[{ru:'Урок начинается.',uz:'Dars boshlanmoqda.'}]},
+      {r:'Домашнее задание',t:'domashneye zadaniye',u:"Uy vazifast",s:['Д/З'],e:[{ru:'Сделай домашнее задание.',uz:"Uy vazifasini baj."}]},
+      {r:'Экзамен',t:'ekzamen',u:'Imtihon',s:['Тест','Зачёт'],e:[{ru:'Завтра экзамен.',uz:'Ertaga imtihon.'}]},
+      {r:'Словарь',t:'slovar',u:"Lug'at",s:['Глоссарий'],e:[{ru:'Купи русский словарь.',uz:"Rus lug'atini ol."}]},
+    ]
+  },
+  {
+    id:'kasb', title:'Kasb va Ish', emoji:'💼', color:'#16a34a',
+    words:[
+      {r:'Работа',t:'rabota',u:'Ish / Mehnat',s:['Труд','Служба'],e:[{ru:'Я иду на работу.',uz:'Men ishga ketyapman.'}]},
+      {r:'Врач',t:'vrach',u:'Shifokor / Doktor',s:['Доктор','Медик'],e:[{ru:'Врач помогает больным.',uz:'Shifokor bemorga yordam beradi.'}]},
+      {r:'Учитель',t:'uchitel',u:"O'qituvchi",s:['Педагог'],e:[{ru:'Учитель — важная профессия.',uz:"O'qituvchi muhim kasb."}]},
+      {r:'Инженер',t:'inzhener',u:'Muhandis',s:[],e:[{ru:'Я инженер.',uz:'Men muhandisман.'}]},
+      {r:'Программист',t:'programmist',u:'Dasturchi',s:['Разработчик'],e:[{ru:'Программист пишет код.',uz:'Dasturchi kod yozadi.'}]},
+      {r:'Офис',t:'ofis',u:'Ofis',s:['Кабинет'],e:[{ru:'Я работаю в офисе.',uz:'Men ofisda ishlayman.'}]},
+      {r:'Деньги',t:'dengi',u:'Pul',s:['Финансы','Средства'],e:[{ru:'Нет денег.',uz:'Pul yo\'q.'}]},
+      {r:'Зарплата',t:'zarplata',u:'Maosh',s:['Оклад'],e:[{ru:'Хорошая зарплата.',uz:'Yaxshi maosh.'}]},
+    ]
+  },
+  {
+    id:'soglik', title:"Sog'liq", emoji:'🏥', color:'#dc2626',
+    words:[
+      {r:'Больница',t:'bolnitsa',u:'Kasalxona',s:['Клиника'],e:[{ru:'Он в больнице.',uz:'U kasalxonada.'}]},
+      {r:'Врач',t:'vrach',u:'Shifokor',s:['Доктор'],e:[{ru:'Вызовите врача!',uz:'Shifokor chaqiring!'}]},
+      {r:'Лекарство',t:'lekarstvo',u:'Dori',s:['Таблетки','Препарат'],e:[{ru:'Пить лекарство.',uz:'Dori ichish.'}]},
+      {r:'Болит',t:'bolit',u:'Og\'riydi',s:['Больно'],e:[{ru:'Голова болит.',uz:'Bosh og\'riydi.'}]},
+      {r:'Температура',t:'temperatura',u:'Harorat / Isitma',s:['Жар'],e:[{ru:'Высокая температура.',uz:'Yuqori harorat.'}]},
+      {r:'Аптека',t:'apteka',u:'Dorixona',s:[],e:[{ru:'Аптека рядом.',uz:'Dorixona yaqin.'}]},
+      {r:'Помогите!',t:'pomogite',u:'Yordam bering!',s:['На помощь!'],e:[{ru:'Помогите, пожалуйста!',uz:'Iltimos yordam bering!'}]},
+      {r:'Скорая помощь',t:'skoraya pomoshch',u:'Tez yordam',s:['Скорая'],e:[{ru:'Вызовите скорую!',uz:'Tez yordam chaqiring!'}]},
+    ]
+  },
+  {
+    id:'tabiat', title:'Tabiat va Ob-havo', emoji:'🌤️', color:'#0891b2',
+    words:[
+      {r:'Солнце',t:'solntse',u:'Quyosh',s:['Солнышко'],e:[{ru:'Ярко светит солнце.',uz:'Quyosh yorqin chiqmoqda.'}]},
+      {r:'Дождь',t:'dozhd',u:'Yomg\'ir',s:['Ливень'],e:[{ru:'Идёт дождь.',uz:"Yomg'ir yog'moqda."}]},
+      {r:'Снег',t:'sneg',u:'Qor',s:['Снежок'],e:[{ru:'Белый снег.',uz:'Oq qor.'}]},
+      {r:'Ветер',t:'veter',u:'Shamol',s:['Буря'],e:[{ru:'Сильный ветер.',uz:'Kuchli shamol.'}]},
+      {r:'Гора',t:'gora',u:'Tog\'',s:['Хребет'],e:[{ru:'Высокая гора.',uz:"Baland tog'."}]},
+      {r:'Река',t:'reka',u:'Daryo',s:['Речка'],e:[{ru:'Широкая река.',uz:'Keng daryo.'}]},
+      {r:'Море',t:'more',u:'Dengiz',s:['Океан'],e:[{ru:'Синее море.',uz:"Ko'k dengiz."}]},
+      {r:'Лес',t:'les',u:"O'rmon",s:['Тайга'],e:[{ru:'Густой лес.',uz:"Qalin o'rmon."}]},
+      {r:'Жарко',t:'zharko',u:'Issiq',s:['Знойно'],e:[{ru:'Сегодня жарко.',uz:'Bugun issiq.'}]},
+      {r:'Холодно',t:'kholodno',u:'Sovuq',s:['Морозно'],e:[{ru:'Очень холодно.',uz:'Juda sovuq.'}]},
+    ]
+  },
+  {
+    id:'shahar', title:'Shahar va Manzil', emoji:'🏙️', color:'#d97706',
+    words:[
+      {r:'Город',t:'gorod',u:'Shahar',s:['Мегаполис'],e:[{ru:'Большой город.',uz:'Katta shahar.'}]},
+      {r:'Улица',t:'ulitsa',u:'Ko\'cha',s:['Проспект'],e:[{ru:'Я живу на этой улице.',uz:'Men bu ko\'chada yashayman.'}]},
+      {r:'Дом',t:'dom',u:'Uy / Bino',s:['Жилище'],e:[{ru:'Наш дом большой.',uz:'Bizning uyimiz katta.'}]},
+      {r:'Магазин',t:'magazin',u:'Do\'kon',s:['Супермаркет','Рынок'],e:[{ru:'Магазин рядом.',uz:"Do'kon yaqin."}]},
+      {r:'Банк',t:'bank',u:'Bank',s:[],e:[{ru:'Я иду в банк.',uz:'Men bankga ketyapman.'}]},
+      {r:'Где',t:'gde',u:'Qayerda',s:['Куда'],e:[{ru:'Где туалет?',uz:'Hojatxona qayerda?'}]},
+      {r:'Рядом',t:'ryadom',u:'Yaqin / Ro\'parada',s:['Близко'],e:[{ru:'Рядом с домом.',uz:'Uy yaqinida.'}]},
+      {r:'Далеко',t:'daleko',u:'Uzoq',s:['Вдали'],e:[{ru:'Это далеко.',uz:'Bu uzoq.'}]},
+    ]
+  },
+];
+
+// ── LEVELS & ACHIEVEMENTS ─────────────────────────────────────────────────────
+const LEVELS=[
+  {name:"Yangi boshlovchi",min:0,max:99,badge:'🥚'},
+  {name:"O'quvchi",min:100,max:299,badge:'🐣'},
+  {name:"Bilimdon",min:300,max:599,badge:'🐥'},
+  {name:"Ustod",min:600,max:999,badge:'🦅'},
+  {name:"Rus tilchisi",min:1000,max:4999,badge:'🦁'},
+  {name:"Expert",min:5000,max:99999,badge:'👑'},
+];
+const ACHS=[
+  {id:'first',icon:'🎯',name:'Birinchi qadam',desc:'Birinchi mavzuni tugatdingiz',xp:50},
+  {id:'perfect',icon:'💎',name:'Mukammal!',desc:"100% test natijasi",xp:100},
+  {id:'streak3',icon:'🔥',name:'3 kunlik!',desc:'3 kun ketma-ket',xp:30},
+  {id:'xp300',icon:'⭐',name:'300 XP',desc:'300 XP to\'pladingiz',xp:40},
+  {id:'xp1000',icon:'👑',name:'1000 XP',desc:"1000 XP to'pladingiz",xp:100},
+  {id:'all',icon:'🏆',name:'Barcha mavzular',desc:'Barcha mavzularni tugatdingiz',xp:200},
+  {id:'words100',icon:'📚',name:"100 so'z",desc:"100 ta so'z o'rgandingiz",xp:60},
+  {id:'speed',icon:'⚡',name:'Tez o\'quvchi',desc:'Testni 60 sekundda tugatdingiz',xp:80},
+];
+
+// ── STORAGE ───────────────────────────────────────────────────────────────────
+const S={
+  U:'rl2_users', C:'rl2_cur',
+  getAll(){try{return JSON.parse(localStorage.getItem(this.U)||'{}')}catch{return{}}},
+  save(us){localStorage.setItem(this.U,JSON.stringify(us))},
+  cur(){const n=localStorage.getItem(this.C);if(!n)return null;return this.getAll()[n]||null},
+  setCur(n){localStorage.setItem(this.C,n)},
+  clrCur(){localStorage.removeItem(this.C)},
+  saveUser(u){const us=this.getAll();us[u.username]=u;this.save(us)},
+  mk(username,pass,name){
+    return {username,pass,name,xp:0,streak:0,lastDay:null,
+      done:[],achs:[],words:[],quizzes:0,perfect:0,
+      join:new Date().toLocaleDateString('uz-UZ')};
+  }
+};
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const getLvl=xp=>LEVELS.find(l=>xp>=l.min&&xp<=l.max)||LEVELS[0];
+const $=id=>document.getElementById(id);
+let _toastT;
+function toast(msg,dur=2600){
+  const el=$('toast'); el.textContent=msg; el.style.display='block';
+  clearTimeout(_toastT); _toastT=setTimeout(()=>el.style.display='none',dur);
+}
+function speakRU(text){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ru-RU';u.rate=0.85;window.speechSynthesis.speak(u);
+}
+function speakSlow(text){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ru-RU';u.rate=0.5;window.speechSynthesis.speak(u);
+}
+
+// ── AUTH ──────────────────────────────────────────────────────────────────────
+let authMode='login';
+function authSwitch(m){
+  authMode=m;
+  $('tabL').classList.toggle('active',m==='login');
+  $('tabR').classList.toggle('active',m==='reg');
+  $('fName').style.display=m==='reg'?'block':'none';
+  $('fPass2').style.display=m==='reg'?'block':'none';
+  $('authBtnTxt').textContent=m==='login'?'Kirish':'Boshlash';
+  $('authSw').innerHTML=m==='login'
+    ?"Akkountingiz yo'qmi? <a href='#' onclick=\"authSwitch('reg');return false\">Ro'yxatdan o'ting</a>"
+    :"Akkountingiz bormi? <a href='#' onclick=\"authSwitch('login');return false\">Kirish</a>";
+  showErr('');
+}
+function toggleEye(id){const i=$(id);i.type=i.type==='text'?'password':'text'}
+function showErr(msg){const b=$('errBox');b.textContent=msg;b.className='err-box'+(msg?' show':'')}
+function doAuth(){
+  const name=$('iName').value.trim(),user=$('iUser').value.trim();
+  const pass=$('iPass').value,pass2=$('iPass2').value;
+  const us=S.getAll();
+  if(!user||!pass)return showErr('Login va parol kiriting!');
+  if(authMode==='login'){
+    if(!us[user])return showErr('Foydalanuvchi topilmadi.');
+    if(us[user].pass!==pass)return showErr("Parol noto'g'ri!");
+    loginUser(us[user]);
+  }else{
+    if(!name)return showErr('Ismingizni kiriting!');
+    if(pass.length<4)return showErr('Parol kamida 4 belgi!');
+    if(pass!==pass2)return showErr('Parollar mos emas!');
+    if(us[user])return showErr('Bu login band!');
+    const nu=S.mk(user,pass,name);us[user]=nu;S.save(us);loginUser(nu);
+  }
+}
+function doDemo(){
+  const us=S.getAll();
+  if(!us['demo']){
+    const u=S.mk('demo','demo1','Mehmon');
+    u.xp=180;u.streak=2;u.done=['asosiy'];u.achs=['first'];
+    us['demo']=u;S.save(us);
+  }
+  loginUser(us['demo']);
+}
+function loginUser(u){
+  S.setCur(u.username);
+  $('authPage').style.display='none';
+  $('appPage').style.display='block';
+  APP.init(u);
+}
+function doLogout(){S.clrCur();location.reload()}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('authPage').style.display!=='none')doAuth()});
+// Close avatar menu on outside click
+document.addEventListener('click',e=>{
+  if(!$('navAvatar').contains(e.target)) $('avatarMenu').classList.remove('open');
+});
+function toggleAvatarMenu(){$('avatarMenu').classList.toggle('open')}
+
+// ── APP ───────────────────────────────────────────────────────────────────────
+const APP={
+  user:null,
+  page:'home',
+  init(user){
+    this.user=user;
+    this.updateStreak();
+    this.updateUI();
+    this.navigate('home');
+  },
+  updateStreak(){
+    const u=this.user;
+    const today=new Date().toDateString();
+    if(u.lastDay!==today){
+      const yest=new Date(Date.now()-86400000).toDateString();
+      u.streak=u.lastDay===yest?u.streak+1:1;
+      u.lastDay=today;
+      this.save();
+    }
+  },
+  updateUI(){
+    const u=this.user;
+    const lvl=getLvl(u.xp);
+    $('navXP').innerHTML=`⚡ ${u.xp} XP`;
+    $('navAvatar').firstChild.textContent=u.name[0].toUpperCase();
+    $('amName').textContent=`${lvl.badge} ${u.name}`;
+  },
+  save(){S.saveUser(this.user);this.updateUI()},
+  addXP(n){
+    this.user.xp+=n;this.save();
+    toast(`+${n} XP qo'shildi! ⚡`);
+    this.checkAchs();
+  },
+  checkAchs(ctx={}){
+    const u=this.user;
+    const grant=id=>{
+      if((u.achs||[]).includes(id))return;
+      const a=ACHS.find(x=>x.id===id);if(!a)return;
+      u.achs=[...(u.achs||[]),id];u.xp+=a.xp;
+      setTimeout(()=>toast(`${a.icon} Yutuq: ${a.name}! +${a.xp} XP`),500);
+    };
+    if(u.done?.length>=1)grant('first');
+    if(ctx.acc===100)grant('perfect');
+    if(u.streak>=3)grant('streak3');
+    if(u.xp>=300)grant('xp300');
+    if(u.xp>=1000)grant('xp1000');
+    if(u.done?.length>=TOPICS.length)grant('all');
+    if((u.words||[]).length>=100)grant('words100');
+    if(ctx.fast)grant('speed');
+  },
+  navigate(page){
+    this.page=page;
+    // nav active states
+    document.querySelectorAll('.nav-link,[data-p]').forEach(el=>{
+      el.classList.toggle('active',el.dataset.p===page);
+    });
+    const pc=$('pageContent');
+    pc.style.animation='none';pc.offsetHeight;pc.style.animation='fadeUp .3s ease';
+    if(page==='home')    pc.innerHTML=PAGES.home(this.user);
+    if(page==='topics')  pc.innerHTML=PAGES.topics(this.user);
+    if(page==='dict')    pc.innerHTML=PAGES.dict(this.user);
+    if(page==='trans')   pc.innerHTML=PAGES.trans(this.user);
+    if(page==='progress')pc.innerHTML=PAGES.progress(this.user);
+    if(page==='dict')    setTimeout(()=>PAGES.dictSearch(),50);
+  }
+};
+function nav(p){APP.navigate(p)}
+
+// ── PAGES ─────────────────────────────────────────────────────────────────────
+const PAGES={
+
+  // HOME
+  home(user){
+    const lvl=getLvl(user.xp);
+    const nxt=LEVELS[Math.min(LEVELS.indexOf(lvl)+1,LEVELS.length-1)];
+    const pct=nxt?Math.min(100,Math.round(((user.xp-lvl.min)/(nxt.min-lvl.min))*100)):100;
+    const done=(user.done||[]).length;
+
+    const quickCards=TOPICS.slice(0,6).map(t=>{
+      const isDone=(user.done||[]).includes(t.id);
+      return `<div class="qt-card" onclick="PAGES.openTopic('${t.id}')">
+        <div class="qt-emoji">${t.emoji}</div>
+        <div class="qt-info">
+          <div class="qt-title">${t.title}</div>
+          <div class="qt-count">${t.words.length} ta so'z</div>
+        </div>
+        ${isDone?'<div class="qt-done">✓</div>':''}
+      </div>`;
+    }).join('');
+
+    return `
+    <div class="home-hero">
+      <h1>${lvl.badge} ${lvl.name}</h1>
+      <p>Bugun ham rus tilini o'rganishni davom ettiring! 🎯</p>
+      <div class="hero-xp-bar">
+        <div class="hero-xp-row"><span>${user.xp} XP</span><span>Keyingi: ${nxt?.name}</span></div>
+        <div class="hero-bar-track"><div class="hero-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-icon">⚡</div><div class="stat-val">${user.xp}</div><div class="stat-lbl">XP</div></div>
+      <div class="stat-box"><div class="stat-icon">🔥</div><div class="stat-val">${user.streak}</div><div class="stat-lbl">Kun streak</div></div>
+      <div class="stat-box"><div class="stat-icon">📚</div><div class="stat-val">${done}/${TOPICS.length}</div><div class="stat-lbl">Mavzular</div></div>
+      <div class="stat-box"><div class="stat-icon">🔤</div><div class="stat-val">${(user.words||[]).length}</div><div class="stat-lbl">So'zlar</div></div>
+    </div>
+
+    <div class="section-head">
+      <h2>📚 Mavzular</h2>
+      <a class="see-all" onclick="nav('topics')">Barchasini ko'rish →</a>
+    </div>
+    <div class="quick-topics">${quickCards}</div>`;
+  },
+
+  // TOPICS LIST
+  topics(user){
+    const cards=TOPICS.map(t=>{
+      const isDone=(user.done||[]).includes(t.id);
+      return `<div class="topic-card" onclick="PAGES.openTopic('${t.id}')">
+        <div class="topic-card-head">
+          <div class="tc-emoji">${t.emoji}</div>
+          <div class="tc-info">
+            <div class="tc-title">${t.title}</div>
+            <div class="tc-count">${t.words.length} ta so'z</div>
+          </div>
+        </div>
+        <div class="topic-card-foot">
+          <div class="tc-prog-wrap">
+            <div class="tc-prog-bar">
+              <div class="tc-prog-fill" style="width:${isDone?100:0}%;background:${t.color}"></div>
+            </div>
+            <div class="tc-prog-pct">${isDone?'✅ Tugallangan':'Boshlanmagan'}</div>
+          </div>
+          <button class="tc-start-btn" style="background:${t.color}">${isDone?'Takrorlash':'Boshlash'}</button>
+        </div>
+      </div>`;
+    }).join('');
+    return `<div class="section-head"><h2>📚 Barcha mavzular</h2><span style="color:var(--t3);font-size:13px">${TOPICS.length} ta mavzu</span></div>
+    <div class="topic-grid">${cards}</div>`;
+  },
+
+  // TOPIC DETAIL (lesson view)
+  openTopic(tid){
+    const t=TOPICS.find(x=>x.id===tid);if(!t)return;
+    const user=APP.user;
+    const rows=t.words.map((w,i)=>`
+      <div class="word-row">
+        <div class="wr-rus">
+          <button class="speak-btn" onclick="speakRU('${w.r.replace(/'/g,"\\'")}')" title="Eshitish">🔊</button>
+          <button class="speak-btn slow" onclick="speakSlow('${w.r.replace(/'/g,"\\'")}')" title="Sekin">🐢</button>
+          <div>
+            <div class="rus-word">${w.r}</div>
+          </div>
+        </div>
+        <div class="wr-tr">[${w.t}]</div>
+        <div>
+          <div class="wr-uz">${w.u}</div>
+          ${w.e[0]?`<div class="word-example" onclick="speakRU('${w.e[0].ru.replace(/'/g,"\\'")}')" title="Tinglash uchun bosing">💬 ${w.e[0].ru} — <em>${w.e[0].uz}</em></div>`:''}
+          ${w.s?.length?`<div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap">${w.s.map(s=>`<span class="syn-tag" onclick="speakRU('${s}')">${s}</span>`).join('')}</div>`:''}
+        </div>
+      </div>`).join('');
+
+    $('pageContent').innerHTML=`
+    <div class="lesson-wrap">
+      <div class="lesson-top">
+        <div class="lesson-emoji-big">${t.emoji}</div>
+        <div class="lesson-top-info">
+          <h1>${t.title}</h1>
+          <p>${t.words.length} ta so'z • Sinonimlar • Audio talaffuz</p>
+        </div>
+        <button class="btn btn-outline btn-sm" style="margin-left:auto;flex-shrink:0" onclick="nav('topics')">← Orqaga</button>
+      </div>
+
+      <div class="words-table">
+        <div class="wt-header">
+          <span>🔊 Rus tili</span>
+          <span>Transkriptsiya</span>
+          <span class="wh-ex">O'zbekcha & Misol</span>
+        </div>
+        ${rows}
+      </div>
+
+      <div class="lesson-actions">
+        <button class="btn btn-primary btn-lg" onclick="QUIZ.start('${tid}')">🎯 Testni boshlash</button>
+        <button class="btn btn-success btn-lg" onclick="FLASH.start('${tid}')">🃏 Flash kartalar</button>
+        <button class="btn btn-outline btn-lg" onclick="PAGES.markDone('${tid}')">✅ O'qib chiqdim</button>
+      </div>
+    </div>`;
+  },
+
+  markDone(tid){
+    const u=APP.user;
+    if(!(u.done||[]).includes(tid)){
+      u.done=[...(u.done||[]),tid];
+      const t=TOPICS.find(x=>x.id===tid);
+      t?.words.forEach(w=>{if(!(u.words||[]).includes(w.r))u.words=[...(u.words||[]),w.r]});
+      APP.addXP(15);APP.checkAchs();APP.save();
+      toast("✅ Mavzu o'qib chiqildi! +15 XP");
+    } else { toast('Bu mavzu allaqachon tugallangan!') }
+  },
+
+  // DICTIONARY
+  _dictCat:'all',
+  dict(user){
+    return `
+    <div class="section-head"><h2>📖 Lug'at</h2><span style="color:var(--t3);font-size:13px">${TOPICS.reduce((a,t)=>a+t.words.length,0)} ta so'z</span></div>
+    <div class="dict-search-box">
+      <div class="dict-search-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input class="dict-input" id="dictInp" placeholder="Rus yoki o'zbek tilida qidiring..." oninput="PAGES.dictSearch()" autocomplete="off"/>
+      </div>
+      <div class="dict-filters" id="dictFilters">
+        <button class="df active" onclick="PAGES.dictCat('all',this)">Barchasi</button>
+        ${TOPICS.map(t=>`<button class="df" onclick="PAGES.dictCat('${t.id}',this)">${t.emoji} ${t.title}</button>`).join('')}
+      </div>
+    </div>
+    <div class="dict-results" id="dictRes"></div>`;
+  },
+  dictCat(cat,btn){
+    this._dictCat=cat;
+    document.querySelectorAll('.df').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    this.dictSearch();
+  },
+  dictSearch(){
+    const q=($('dictInp')?.value||'').toLowerCase().trim();
+    const cat=this._dictCat;
+    let words=TOPICS.flatMap(t=>t.words.map(w=>({...w,_cat:t.id})));
+    if(cat!=='all')words=words.filter(w=>w._cat===cat);
+    if(q)words=words.filter(w=>w.r.toLowerCase().includes(q)||w.u.toLowerCase().includes(q)||w.t.toLowerCase().includes(q));
+    const el=$('dictRes'); if(!el)return;
+    if(!words.length){el.innerHTML=`<div style="padding:40px;text-align:center;color:var(--t3)">So'z topilmadi 😔</div>`;return;}
+    el.innerHTML=words.slice(0,50).map(w=>`
+      <div class="dict-card">
+        <div class="dc-top">
+          <div class="dc-left">
+            <div class="dc-word">
+              ${w.r}
+              <button class="speak-btn" onclick="speakRU('${w.r.replace(/'/g,"\\'")}')" title="Tinglash">🔊</button>
+              <button class="speak-btn slow" onclick="speakSlow('${w.r.replace(/'/g,"\\'")}')" title="Sekin tinglash">🐢</button>
+            </div>
+            <div class="dc-tr">[${w.t}]</div>
+          </div>
+          <div class="dc-right">
+            <div class="dc-uz">${w.u}</div>
+          </div>
+        </div>
+        ${w.e[0]?`<div class="dc-ex" onclick="speakRU('${w.e[0].ru.replace(/'/g,"\\'")}')" title="Tinglash uchun bosing">
+          💬 <strong>${w.e[0].ru}</strong> — ${w.e[0].uz}
+        </div>`:''}
+        ${w.s?.length?`<div class="dc-syns">
+          <span class="dc-syn-lbl">Sinonimlar:</span>
+          ${w.s.map(s=>`<span class="syn-tag" onclick="speakRU('${s}');$('dictInp').value='${s}';PAGES.dictSearch()">${s}</span>`).join('')}
+        </div>`:''}
+      </div>`).join('');
+  },
+
+  // TRANSLATOR
+  trans(user){
+    return `
+    <div class="section-head"><h2>🔄 Tarjimon</h2></div>
+    <div class="tr-wrap">
+      <div class="tr-panels">
+        <div class="tr-panel">
+          <div class="tr-head">
+            <span class="tr-lang-label">🇺🇿 O'zbekcha / Boshqa</span>
+            <button class="tr-panel-btn" onclick="$('trIn').value='';PAGES.trSearch()" title="Tozalash">✕</button>
+          </div>
+          <textarea class="tr-textarea" id="trIn" placeholder="So'z yoki ibora kiriting..." oninput="PAGES.trSearch()"></textarea>
+        </div>
+
+        <button class="tr-swap" title="Almashtirish" onclick="PAGES.trSwap()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
+        </button>
+
+        <div class="tr-panel">
+          <div class="tr-head">
+            <span class="tr-lang-label">🇷🇺 Ruscha</span>
+            <button class="tr-panel-btn" onclick="speakRU(document.getElementById('trResWord')?.textContent||'')" title="Tinglash">🔊</button>
+          </div>
+          <div class="tr-result-area" id="trRes">
+            <div style="color:var(--t4);font-size:14px">Tarjima shu yerda ko'rinadi...</div>
+          </div>
+        </div>
+      </div>
+      <div id="trExtras"></div>
+    </div>`;
+  },
+  trSearch(){
+    const q=($('trIn')?.value||'').trim().toLowerCase();
+    const res=$('trRes'),ext=$('trExtras');
+    if(!q||!res||!ext){
+      if(res)res.innerHTML='<div style="color:var(--t4);font-size:14px">Tarjima shu yerda ko\'rinadi...</div>';
+      if(ext)ext.innerHTML='';return;
+    }
+    const allW=TOPICS.flatMap(t=>t.words);
+    const found=allW.filter(w=>
+      w.u.toLowerCase().includes(q)||w.r.toLowerCase().includes(q)||w.t.toLowerCase().includes(q)
+    ).slice(0,6);
+    if(!found.length){
+      res.innerHTML='<div style="color:var(--t4);font-size:14px">Lug\'atda topilmadi. Ko\'proq so\'z qo\'shilmoqda...</div>';
+      ext.innerHTML='';return;
+    }
+    const w=found[0];
+    res.innerHTML=`
+      <div class="tr-res-word" id="trResWord">${w.r}</div>
+      <div class="tr-res-tr">[${w.t}]</div>
+      ${w.s?.length?`<div class="tr-res-syns">${w.s.map(s=>`<span class="syn-tag" onclick="$('trIn').value='${s}';PAGES.trSearch()">${s}</span>`).join('')}</div>`:''}`;
+
+    const exRows=found.flatMap(fw=>fw.e).slice(0,4).map(ex=>`
+      <div class="tr-ex-row">
+        <div class="tr-ex-ru">${ex.ru} <button class="speak-btn" style="width:24px;height:24px;font-size:12px" onclick="speakRU('${ex.ru.replace(/'/g,"\\'")}')" title="Tinglash">🔊</button></div>
+        <div class="tr-ex-uz">${ex.uz}</div>
+      </div>`).join('');
+    ext.innerHTML=`<div class="tr-examples-card"><div class="tr-ex-title">Misollar</div>${exRows}</div>`;
+  },
+  trSwap(){toast("Bu funksiya yaqinda qo'shiladi!")},
+
+  // PROGRESS
+  progress(user){
+    const done=(user.done||[]).length;
+    const lvl=getLvl(user.xp);
+    const catRows=TOPICS.map(t=>{
+      const isDone=(user.done||[]).includes(t.id);
+      return `<div class="prog-row">
+        <div class="prog-row-label">${t.emoji} ${t.title}</div>
+        <div class="prog-bar-wrap"><div class="prog-bar-track"><div class="prog-bar-fill" style="width:${isDone?100:0}%;background:${t.color}"></div></div></div>
+        <div class="prog-pct">${isDone?'100%':'0%'}</div>
+      </div>`;
+    }).join('');
+
+    const achItems=ACHS.map(a=>{
+      const earned=(user.achs||[]).includes(a.id);
+      return `<div class="ach-item${earned?' earned':''}">
+        <div class="ach-i-icon" style="filter:${earned?'none':'grayscale(1)'}">${a.icon}</div>
+        <div><div class="ach-i-name">${a.name}</div><div class="ach-i-desc">${a.desc}</div></div>
+      </div>`;
+    }).join('');
+
+    return `
+    <div class="section-head"><h2>📈 Progress</h2></div>
+
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);padding:20px;margin-bottom:20px;box-shadow:var(--shadow)">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+        <div style="font-size:40px">${lvl.badge}</div>
+        <div>
+          <div style="font-family:var(--font-d);font-size:18px;font-weight:800">${lvl.name}</div>
+          <div style="font-size:13px;color:var(--t3);margin-top:3px">${user.xp} XP • ${user.name}</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t3);font-weight:600;margin-bottom:5px">
+        <span>${user.xp} XP</span><span>Keyingi daraja</span>
+      </div>
+      <div class="prog-bar-track" style="height:8px"><div class="prog-bar-fill" style="width:${Math.min(100,Math.round((user.xp/getLvl(user.xp).max)*100))}%;background:linear-gradient(90deg,var(--blue),var(--purple))"></div></div>
+    </div>
+
+    <div class="progress-grid">
+      <div class="prog-card">
+        <h3>📚 Mavzular bo'yicha</h3>
+        ${catRows}
+      </div>
+      <div class="prog-card">
+        <h3>📊 Umumiy statistika</h3>
+        ${[
+          ['⚡','Jami XP',user.xp],
+          ['🔥','Streak',user.streak+' kun'],
+          ['📚','Mavzular',`${done}/${TOPICS.length}`],
+          ["🔤","So'zlar",(user.words||[]).length],
+          ['🎯','Testlar',user.quizzes||0],
+          ['💎','Mukammal',user.perfect||0],
+          ["🗓️","A'zo bo'lgan",user.join||'—'],
+        ].map(([i,l,v])=>`<div class="prog-row" style="margin-bottom:12px">
+          <div class="prog-row-label">${i} ${l}</div>
+          <div style="font-size:14px;font-weight:700;color:var(--t1)">${v}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);padding:22px;margin-top:20px;box-shadow:var(--shadow)">
+      <h3 style="font-size:15px;font-weight:700;color:var(--t2);margin-bottom:16px">🏆 Yutuqlar (${(user.achs||[]).length}/${ACHS.length})</h3>
+      <div class="ach-grid">${achItems}</div>
+    </div>`;
+  }
+};
+
+// ── QUIZ ENGINE ───────────────────────────────────────────────────────────────
+const QUIZ={
+  tid:null,words:[],qi:0,score:0,streak:0,wrong:0,
+  answered:false,sel:null,timer:null,tl:15,t0:null,opts:[],
+
+  start(tid){
+    const t=TOPICS.find(x=>x.id===tid);if(!t)return;
+    this.tid=tid;
+    this.words=shuffle(t.words).slice(0,Math.min(10,t.words.length));
+    this.qi=0;this.score=0;this.streak=0;this.wrong=0;
+    this.answered=false;this.sel=null;this.tl=15;this.t0=Date.now();
+    this._buildOpts();
+    $('quizOverlay').classList.add('open');
+    this._render();
+  },
+  _buildOpts(){
+    const q=this.words[this.qi];
+    const t=TOPICS.find(x=>x.id===this.tid);
+    const pool=shuffle(t.words.filter(w=>w.u!==q.u));
+    this.opts=shuffle([q,...pool.slice(0,3)]).map(w=>w.u);
+  },
+  answer(opt){
+    if(this.answered)return;
+    clearInterval(this.timer);
+    this.answered=true;this.sel=opt;
+    const correct=this.words[this.qi].u;
+    if(opt===correct){
+      const bonus=this.tl>10?20:this.tl>5?15:10;
+      this.score+=bonus;this.streak++;
+      speakRU(this.words[this.qi].r);
+    } else {this.wrong++;this.streak=0;}
+    this._render();
+  },
+  next(){
+    if(this.qi<this.words.length-1){
+      this.qi++;this.answered=false;this.sel=null;this.tl=15;
+      this._buildOpts();this._render();
+    } else {this._finish();}
+  },
+  _finish(){
+    clearInterval(this.timer);
+    const acc=Math.round(((this.words.length-this.wrong)/this.words.length)*100);
+    const earned=Math.round(15*(acc/100));
+    const elapsed=Math.round((Date.now()-this.t0)/1000);
+    const u=APP.user;
+    if(!(u.done||[]).includes(this.tid)) u.done=[...(u.done||[]),this.tid];
+    const t=TOPICS.find(x=>x.id===this.tid);
+    t?.words.forEach(w=>{if(!(u.words||[]).includes(w.r))u.words=[...(u.words||[]),w.r]});
+    u.xp+=earned;u.quizzes=(u.quizzes||0)+1;
+    if(acc===100)u.perfect=(u.perfect||0)+1;
+    APP.checkAchs({acc,fast:elapsed<60});APP.save();
+
+    const trophy=acc>=90?'🏆':acc>=70?'🌟':'💪';
+    const grade=acc>=90?'Ajoyib!':acc>=70?'Yaxshi!':acc>=50?"O'rtacha":'Mashq qiling!';
+    $('quizInner').innerHTML=`
+    <div style="margin-bottom:24px">
+      <button class="quiz-close" onclick="QUIZ.close()">← Orqaga</button>
+    </div>
+    <div class="result-screen">
+      <span class="result-trophy">${trophy}</span>
+      <div class="result-grade" style="color:${acc>=70?'var(--blue)':'var(--t1)'}">${grade}</div>
+      <div class="result-sub">Test yakunlandi — ${t?.title}</div>
+      <div class="result-stats">
+        <div class="rs-box"><div class="rs-icon">✅</div><div class="rs-val">${this.words.length-this.wrong}</div><div class="rs-lbl">To'g'ri</div></div>
+        <div class="rs-box"><div class="rs-icon">📊</div><div class="rs-val">${acc}%</div><div class="rs-lbl">Aniqlik</div></div>
+        <div class="rs-box"><div class="rs-icon">⚡</div><div class="rs-val">+${earned}</div><div class="rs-lbl">XP</div></div>
+        <div class="rs-box"><div class="rs-icon">🎯</div><div class="rs-val">${this.score}</div><div class="rs-lbl">Ball</div></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn btn-outline btn-lg" onclick="QUIZ.close()">← Orqaga</button>
+        <button class="btn btn-primary btn-lg" onclick="QUIZ.start('${this.tid}')">🔄 Qayta</button>
+      </div>
+    </div>`;
+  },
+  close(){$('quizOverlay').classList.remove('open');clearInterval(this.timer)},
+  _render(){
+    const q=this.words[this.qi];const total=this.words.length;
+    const pct=Math.round(((this.qi+1)/total)*100);
+    const tc=this.tl>8?'var(--blue)':this.tl>4?'var(--amber)':'var(--red)';
+    const tpct=(this.tl/15)*100;
+    const opts=this.opts.map(opt=>{
+      let cls='opt';
+      if(this.answered){
+        if(opt===q.u)cls+=' correct';
+        else if(opt===this.sel)cls+=' wrong';
+      }
+      const icon=this.answered?(opt===q.u?'✅':opt===this.sel?'❌':''):'';
+      return `<button class="${cls}" ${this.answered?'disabled':''} onclick="QUIZ.answer('${opt.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')" style="animation:${this.answered&&opt===q.u?'correctPop .3s ease':''}">
+        <span>${opt}</span><span>${icon}</span>
+      </button>`;
+    }).join('');
+
+    $('quizInner').innerHTML=`
+    <div class="quiz-topbar">
+      <button class="quiz-close" onclick="QUIZ.close()">✕ Chiqish</button>
+      <div class="quiz-prog-wrap">
+        <div class="quiz-prog-track"><div class="quiz-prog-fill" style="width:${pct}%"></div></div>
+      </div>
+      <span class="quiz-num">${this.qi+1}/${total}</span>
+    </div>
+
+    <div class="timer-row">
+      <div class="timer-track"><div class="timer-fill" id="tFill" style="width:${tpct}%;background:${tc}"></div></div>
+      <div class="timer-num" id="tNum" style="color:${tc}">${this.tl}</div>
+    </div>
+
+    <div class="quiz-meta">
+      <div class="qm-pill streak">🔥 ${this.streak}</div>
+      <div class="qm-pill score">⚡ ${this.score}</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-hint">RUS TILIDA — TARJIMANI TOPING</div>
+      <div class="q-word">${q.r}</div>
+      <div class="q-tr">[${q.t}]</div>
+      <button class="q-listen" onclick="speakRU('${q.r.replace(/'/g,"\\'")}')" >🔊 Tinglash</button>
+    </div>
+
+    <div class="opts-grid">${opts}</div>
+
+    ${this.answered?`<button class="btn-next-q" onclick="QUIZ.next()">${this.qi<total-1?'Keyingi →':"🏆 Natijani ko'rish"}</button>`:''}`;
+
+    this._startTimer();
+  },
+  _startTimer(){
+    clearInterval(this.timer);
+    if(this.answered)return;
+    this.timer=setInterval(()=>{
+      this.tl--;
+      const fill=$('tFill'),num=$('tNum');
+      const col=this.tl>8?'var(--blue)':this.tl>4?'var(--amber)':'var(--red)';
+      if(fill){fill.style.width=(this.tl/15*100)+'%';fill.style.background=col;}
+      if(num){num.style.color=col;num.textContent=this.tl;}
+      if(this.tl<=0){clearInterval(this.timer);this.answer(null);}
+    },1000);
+  }
+};
+
+// ── FLASH CARD ENGINE ─────────────────────────────────────────────────────────
+const FLASH={
+  tid:null,words:[],idx:0,flipped:false,
+
+  start(tid){
+    const t=TOPICS.find(x=>x.id===tid);if(!t)return;
+    this.tid=tid;this.words=t.words;this.idx=0;this.flipped=false;
+    $('flashOverlay').classList.add('open');
+    this._render();
+  },
+  flip(){
+    this.flipped=!this.flipped;
+    const el=document.getElementById('fcInner');
+    if(el)el.classList.toggle('flipped',this.flipped);
+  },
+  nav(d){
+    const ni=this.idx+d;
+    if(ni<0||ni>=this.words.length)return;
+    this.idx=ni;this.flipped=false;this._render();
+  },
+  finish(){
+    const u=APP.user;
+    if(!(u.done||[]).includes(this.tid)){
+      u.done=[...(u.done||[]),this.tid];
+      this.words.forEach(w=>{if(!(u.words||[]).includes(w.r))u.words=[...(u.words||[]),w.r]});
+      APP.addXP(10);APP.checkAchs();APP.save();
+      toast('✅ Flash kartalar yakunlandi! +10 XP');
+    }
+    $('flashOverlay').classList.remove('open');
+  },
+  close(){$('flashOverlay').classList.remove('open')},
+
+  _render(){
+    const w=this.words[this.idx];const total=this.words.length;
+    const pct=Math.round(((this.idx+1)/total)*100);
+    const t=TOPICS.find(x=>x.id===this.tid);
+
+    $('flashInner').innerHTML=`
+    <div class="flash-topbar">
+      <button class="quiz-close" onclick="FLASH.close()">← Chiqish</button>
+      <div style="flex:1;margin:0 12px">
+        <div class="quiz-prog-track"><div class="quiz-prog-fill" style="width:${pct}%"></div></div>
+      </div>
+      <span class="quiz-num">${this.idx+1}/${total}</span>
+      <button class="speak-btn" style="width:34px;height:34px;margin-left:8px" onclick="speakRU('${w.r.replace(/'/g,"\\'")}')" title="Tinglash">🔊</button>
+    </div>
+
+    <div style="text-align:center;font-family:var(--font-d);font-size:15px;font-weight:700;color:var(--t3);margin-bottom:14px">${t?.emoji} ${t?.title}</div>
+
+    <div class="flip-card" onclick="FLASH.flip()">
+      <div class="flip-inner${this.flipped?' flipped':''}" id="fcInner">
+        <div class="flip-face">
+          <div class="flip-tag">RUS TILI</div>
+          <div class="flip-word">${w.r}</div>
+          <div class="flip-tr">[${w.t}]</div>
+          <div class="flip-hint">👆 Tarjimani ko'rish uchun bosing</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="flip-tag">O'ZBEKCHA</div>
+          <div class="flip-uz">${w.u}</div>
+          ${w.e[0]?`<div class="flip-ex">"${w.e[0].ru}"</div>`:''}
+        </div>
+      </div>
+    </div>
+
+    <div class="flash-nav">
+      <button class="flash-prev" onclick="FLASH.nav(-1)" ${this.idx===0?'disabled':''}>← Oldingi</button>
+      ${this.idx<total-1
+        ?`<button class="flash-next" onclick="FLASH.nav(1)">Keyingi →</button>`
+        :`<button class="flash-finish" onclick="FLASH.finish()">✅ Tugatish</button>`
+      }
+    </div>`;
+  }
+};
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+window.addEventListener('load',()=>{
+  const u=S.cur();
+  if(u){
+    $('authPage').style.display='none';
+    $('appPage').style.display='block';
+    APP.init(u);
+  }
+});
+</script>
+</body>
+</html>
