@@ -4,14 +4,14 @@ Mijozning o'quv fanidan yakuniy sinov (**"Zachyot"**) uchun maxsus buyurtma asos
 
 ## 🔗 Loyiha havolalari
 * **Jonli havola (Live Demo):** [https://ruslearnuz.netlify.app/](https://ruslearnuz.netlify.app/)
-* **Loyiha kodi:** [GitHub Repository Havolasi] *(Bu yerga o'z github linkizni qo'ying)*
+* **Loyiha kodi:** [https://github.com/AbdulazizSobirov/Rus-learn-Uz.git] 
 
 ## 🎯 Loyiha maqsadi
 Mazkur veb-ilova rus tilini noldan o'rganayotgan foydalanuvchilar uchun qulay va tushunarli interfeys orqali boshlang'ich bilimlarni berish, fanning amaliy topshirig'i talablariga to'liq javob berish maqsadida ishlab chiqilgan.
 
 ## ✨ Asosiy funksional imkoniyatlari
 * **Sodda va qulay dizayn:** Foydalanuvchi chalg'imasligi uchun minimalist UI/UX uslubi.
-* **Mavzulashtirilgan bo'limlar:** Lug'atlar va asosiy grammatik qoidalar (yoki loyihangizda bor xususiyatlar).
+* **Mavzulashtirilgan bo'limlar:** Lug'atlar va asosiy grammatik qoidalar.
 * **Moslashuvchanlik (Responsive):** Barcha turdagi qurilmalar (smartfon, planshet, kompyuter) ekranlariga to'liq moslashgan.
 
 ## 🛠 Ishlatilgan texnologiyalar
